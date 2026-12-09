@@ -1,557 +1,751 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#070002">
-<title>OB55 FREE SENSI STORE !! </title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-<style>
-:root {
-  --bg-color: #070002;
-  --card-bg: rgba(26, 6, 10, 0.85);
-  --border-color: rgba(255, 42, 77, 0.25);
-  --accent-red: #ff2a4d;
-  --accent-dark: #9e001c;
-  --accent-glow: rgba(255, 42, 77, 0.45);
-  --success-green: #10b981;
-  --text-main: #ffffff;
-  --text-muted: #b8a9ac;
-  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KAVYA VIRAL LEAKS HUB</title>
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
+    <!-- Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-html, body {
-  min-height: 100%;
-  margin: 0;
-  font-family: var(--font);
-  background: var(--bg-color);
-  color: var(--text-main);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow-x: hidden;
-}
+    <!-- Adsgram SDK -->
+    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 
-#app {
-  width: 100%;
-  max-width: 430px;
-  min-height: 100vh;
-  padding: 24px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: radial-gradient(circle at top center, #26040d 0%, #070002 75%);
-}
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-.main-container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  animation: fadeIn 0.5s ease-out;
-}
+    <!-- Canvas Confetti for Completion Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-.welcome-badge {
-  background: rgba(255, 42, 77, 0.1);
-  border: 1px solid rgba(255, 42, 77, 0.35);
-  color: #ff99ab;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  padding: 6px 18px;
-  border-radius: 50px;
-  text-transform: uppercase;
-  box-shadow: 0 0 15px rgba(255, 42, 77, 0.15);
-}
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-.header-group {
-  text-align: center;
-  margin-bottom: 2px;
-}
+    <!-- Google Fonts: Rajdhani & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
 
-.hub-title {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  margin: 0 0 6px 0;
-  background: linear-gradient(180deg, #ffffff 35%, #ff99ab 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hub-subheading {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin: 0;
-  line-height: 1.4;
-}
-
-.slot-card {
-  width: 100%;
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  backdrop-filter: blur(16px);
-  border-radius: 18px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-}
-
-.thumbnail-wrapper {
-  position: relative;
-  width: 100%;
-  border-radius: 12px;
-  padding: 2px;
-  background: linear-gradient(135deg, #ff2a4d, #4a000e, #ff2a4d);
-  box-shadow: 0 6px 18px rgba(255, 42, 77, 0.2);
-}
-
-.thumbnail-inner {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #120205;
-}
-
-.thumbnail-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.thumbnail-badge {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  background: rgba(7, 0, 2, 0.8);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-red);
-  box-shadow: 0 0 6px var(--accent-red);
-}
-
-.status-dot.unlocked {
-  background: var(--success-green);
-  box-shadow: 0 0 6px var(--success-green);
-}
-
-.progress-container {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.progress-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 700;
-  color: #ff99ab;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.step-bars {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 5px;
-  width: 100%;
-}
-
-.step-bar {
-  height: 5px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.step-bar.completed {
-  background: linear-gradient(90deg, #ff2a4d, #ff6b84);
-  box-shadow: 0 0 8px rgba(255, 42, 77, 0.6);
-}
-
-.step-bar.all-done {
-  background: linear-gradient(90deg, #059669, #10b981);
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
-}
-
-.watch-btn {
-  width: 100%;
-  background: linear-gradient(135deg, #ff2a4d, #b30024);
-  border: 1px solid rgba(255, 153, 171, 0.45);
-  color: #fff;
-  font-weight: 800;
-  font-size: 13.5px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-shadow: 0 6px 16px var(--accent-glow);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.watch-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.watch-btn.unlocked-link {
-  background: linear-gradient(135deg, #059669, #10b981);
-  border: 1px solid rgba(167, 243, 208, 0.5);
-  color: #ffffff;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
-  animation: pulseSuccess 2s infinite;
-}
-
-.watch-btn.unlocked-link:active {
-  transform: scale(0.97);
-}
-
-.footer-note {
-  font-size: 12px;
-  color: #8f8083;
-  text-align: center;
-  line-height: 1.45;
-  margin-top: 4px;
-}
-
-#toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: #1a0409;
-  border: 1px solid rgba(255, 42, 77, 0.6);
-  color: #fff;
-  padding: 11px 20px;
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.3s ease;
-  z-index: 999;
-  white-space: nowrap;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
-}
-
-#toast.on {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulseSuccess {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-</style>
-</head>
-<body>
-
-<div id="app">
-  <div class="main-container">
-    <div class="welcome-badge">Official VIP Access</div>
-
-    <div class="header-group">
-      <h1 class="hub-title">OB55 FREE SENSI STORE !!</h1>
-      <p class="hub-subheading">Daily leak Free sensi</p>
-    </div>
-
-    <!-- SLOT 1 -->
-    <div class="slot-card">
-      <div class="thumbnail-wrapper">
-        <div class="thumbnail-inner">
-          <img src="https://i.ibb.co/WvG35hSF/download-9.jpg" alt="Earning Hub Thumbnail" class="thumbnail-img">
-          <div class="thumbnail-badge">
-            <span class="status-dot" id="dot-0"></span>
-            <span id="badge-text-0">Link Locked</span>
-          </div>
-        </div>
-      </div>
-      <div class="progress-container">
-        <div class="progress-header">
-          <span>Verification Progress</span>
-          <span id="prog-count-0">0 / 5 Completed</span>
-        </div>
-        <div class="step-bars">
-          <div class="step-bar" id="s0-bar-1"></div>
-          <div class="step-bar" id="s0-bar-2"></div>
-          <div class="step-bar" id="s0-bar-3"></div>
-          <div class="step-bar" id="s0-bar-4"></div>
-          <div class="step-bar" id="s0-bar-5"></div>
-        </div>
-      </div>
-      <button class="watch-btn" id="watch-btn-0" onclick="handleSlotAction(0)">
-        <span id="btn-icon-0">▶</span>
-        <span id="btn-text-0">Watch Ads (0/5)</span>
-      </button>
-    </div>
-
-    <!-- SLOT 2 -->
-    <div class="slot-card">
-      <div class="thumbnail-wrapper">
-        <div class="thumbnail-inner">
-          <img src="https://i.ibb.co/3yRPzDjh/download-10.jpg" alt="Earning Hub Thumbnail" class="thumbnail-img">
-          <div class="thumbnail-badge">
-            <span class="status-dot" id="dot-1"></span>
-            <span id="badge-text-1">Link Locked</span>
-          </div>
-        </div>
-      </div>
-      <div class="progress-container">
-        <div class="progress-header">
-          <span>Verification Progress</span>
-          <span id="prog-count-1">0 / 5 Completed</span>
-        </div>
-        <div class="step-bars">
-          <div class="step-bar" id="s1-bar-1"></div>
-          <div class="step-bar" id="s1-bar-2"></div>
-          <div class="step-bar" id="s1-bar-3"></div>
-          <div class="step-bar" id="s1-bar-4"></div>
-          <div class="step-bar" id="s1-bar-5"></div>
-        </div>
-      </div>
-      <button class="watch-btn" id="watch-btn-1" onclick="handleSlotAction(1)">
-        <span id="btn-icon-1">▶</span>
-        <span id="btn-text-1">Watch Ads (0/5)</span>
-      </button>
-    </div>
-
-    <!-- SLOT 3 -->
-    <div class="slot-card">
-      <div class="thumbnail-wrapper">
-        <div class="thumbnail-inner">
-          <img src="https://i.ibb.co/F4bm72ts/Download-Scifi-Movie-Trailer-Coming-Soon-Text-Reveal-for-free.jpg" alt="Earning Hub Thumbnail" class="thumbnail-img">
-          <div class="thumbnail-badge">
-            <span class="status-dot" id="dot-2"></span>
-            <span id="badge-text-2">Link Locked</span>
-          </div>
-        </div>
-      </div>
-      <div class="progress-container">
-        <div class="progress-header">
-          <span>Verification Progress</span>
-          <span id="prog-count-2">0 / 5 Completed</span>
-        </div>
-        <div class="step-bars">
-          <div class="step-bar" id="s2-bar-1"></div>
-          <div class="step-bar" id="s2-bar-2"></div>
-          <div class="step-bar" id="s2-bar-3"></div>
-          <div class="step-bar" id="s2-bar-4"></div>
-          <div class="step-bar" id="s2-bar-5"></div>
-        </div>
-      </div>
-      <button class="watch-btn" id="watch-btn-2" onclick="handleSlotAction(2)">
-        <span id="btn-icon-2">▶</span>
-        <span id="btn-text-2">Watch Ads (0/5)</span>
-      </button>
-    </div>
-
-    <div class="footer-note" id="footerNote">
-      Watch 5 ads and you get free sensi 
-    </div>
-  </div>
-</div>
-
-<div id="toast"></div>
-
-<script>
-(function() {
-  "use strict";
-
-  // 3 slots x 5 Adsgram block IDs each
-  var SLOTS_ADS = [
-    ["int-58039", "58040", "int-58041", "57735", "60593"],
-    ["int-60594", "60595", "60596", "int-60597", "60598"],
-    ["slot3-block-1", "slot3-block-2", "slot3-block-3", "slot3-block-4", "slot3-block-5"]
-  ];
-
-  // Specific link for each slot after watching 5 ads
-  var SLOT_LINKS = [
-    "https://www.mediafire.com/file/16wwc38y0vkjy02/Xinkcy+freestyle+pack+????????????.zip/file&action=check", // Slot 1 link[cite: 1]
-    "https://drive.google.com/drive/folders/1c9I4cY3LesMkZvGVPog1vRGpa2dVZlPQ", // Slot 2 link (replace with specific link)[cite: 1]
-    "https://t.me/+up_18EEy_0oyNjVl"  // Slot 3 link (replace with specific link)[cite: 1]
-  ];
-
-  var totalSlots = 3;
-  var maxAdsPerSlot = 5;
-  var slotCounts = [0, 0, 0];
-  var activePlayingSlot = null;
-
-  var TG = window.Telegram && window.Telegram.WebApp;
-  if (TG) {
-    try {
-      TG.ready();
-      TG.expand();
-      if (TG.setHeaderColor) TG.setHeaderColor("#070002");
-      if (TG.setBackgroundColor) TG.setBackgroundColor("#070002");
-    } catch (e) {}
-  }
-
-  function showToast(msg) {
-    var t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("on");
-    clearTimeout(t._timer);
-    t._timer = setTimeout(function() {
-      t.classList.remove("on");
-    }, 2600);
-  }
-
-  function openSpecificLink(url) {
-    if (TG && TG.openTelegramLink && url.indexOf("t.me/") !== -1) {
-      TG.openTelegramLink(url);
-    } else if (TG && TG.openLink) {
-      TG.openLink(url);
-    } else {
-      window.open(url, "_blank");
-    }
-  }
-
-  function updateAllUI() {
-    for (var s = 0; s < totalSlots; s++) {
-      var count = slotCounts[s];
-      var progCount = document.getElementById("prog-count-" + s);
-      var badgeText = document.getElementById("badge-text-" + s);
-      var dot = document.getElementById("dot-" + s);
-      var watchBtn = document.getElementById("watch-btn-" + s);
-      var btnIcon = document.getElementById("btn-icon-" + s);
-      var btnText = document.getElementById("btn-text-" + s);
-
-      progCount.textContent = count + " / " + maxAdsPerSlot + " Completed";
-
-      for (var b = 1; b <= maxAdsPerSlot; b++) {
-        var bar = document.getElementById("s" + s + "-bar-" + b);
-        if (b <= count) {
-          bar.classList.add("completed");
-          if (count >= maxAdsPerSlot) {
-            bar.classList.add("all-done");
-          }
-        } else {
-          bar.classList.remove("completed", "all-done");
+    <style>
+        :root {
+            --bg-obsidian: #0d0406;
+            --card-crimson: rgba(28, 8, 12, 0.88);
+            --accent-red: #ef4444;
+            --deep-red: #991b1b;
         }
-      }
 
-      if (count < maxAdsPerSlot) {
-        watchBtn.classList.remove("unlocked-link");
-        btnIcon.textContent = "▶";
-        btnText.textContent = "Watch Ads (" + count + "/" + maxAdsPerSlot + ")";
-      } else {
-        watchBtn.classList.add("unlocked-link");
-        btnIcon.textContent = "🔓";
-        btnText.textContent = "Open Unlocked Link";
-        dot.classList.add("unlocked");
-        badgeText.textContent = "Link Unlocked";
-      }
-    }
-  }
-
-  window.handleSlotAction = function(slotIndex) {
-    if (activePlayingSlot !== null) return;
-
-    // If 5 ads already watched in this slot, open its specific link
-    if (slotCounts[slotIndex] >= maxAdsPerSlot) {
-      var targetUrl = SLOT_LINKS[slotIndex];
-      showToast("Opening unlocked link...");
-      setTimeout(function() {
-        openSpecificLink(targetUrl);
-      }, 350);
-      return;
-    }
-
-    var currentAdIndex = slotCounts[slotIndex];
-    var currentBlockId = SLOTS_ADS[slotIndex][currentAdIndex];
-    var btnText = document.getElementById("btn-text-" + slotIndex);
-
-    activePlayingSlot = slotIndex;
-    btnText.textContent = "Loading Ad " + (currentAdIndex + 1) + "/5...";
-
-    if (!window.Adsgram) {
-      setTimeout(function() {
-        slotCounts[slotIndex]++;
-        activePlayingSlot = null;
-        updateAllUI();
-        if (slotCounts[slotIndex] >= maxAdsPerSlot) {
-          if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred("success");
-          showToast("Slot " + (slotIndex + 1) + " link unlocked!");
-        } else {
-          showToast("Ad " + slotCounts[slotIndex] + "/5 watched! " + (maxAdsPerSlot - slotCounts[slotIndex]) + " remaining.");
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-obsidian);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.18) 0%, transparent 60%),
+                radial-gradient(circle at 85% 90%, rgba(153, 27, 27, 0.15) 0%, transparent 50%);
+            color: #f8fafc;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
-      }, 700);
-      return;
-    }
 
-    try {
-      var AdController = window.Adsgram.init({ blockId: currentBlockId });
-      AdController.show()
-        .then(function(result) {
-          activePlayingSlot = null;
-          if (result && result.done) {
-            slotCounts[slotIndex]++;
-            updateAllUI();
-            if (slotCounts[slotIndex] >= maxAdsPerSlot) {
-              if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred("success");
-              showToast("Slot " + (slotIndex + 1) + " link unlocked!");
-            } else {
-              showToast("Ad " + slotCounts[slotIndex] + "/5 watched! " + (maxAdsPerSlot - slotCounts[slotIndex]) + " remaining.");
+        .font-gaming {
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Neon Crimson Title Glow */
+        .title-glow {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 2.5px;
+            text-shadow: 
+                0 0 15px rgba(239, 68, 68, 0.75),
+                0 0 35px rgba(220, 38, 38, 0.45),
+                0 0 60px rgba(153, 27, 27, 0.3);
+        }
+
+        /* Crimson Glassmorphism Card */
+        .crimson-card {
+            background: linear-gradient(165deg, rgba(38, 10, 15, 0.9) 0%, rgba(16, 4, 7, 0.96) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.95),
+                0 0 35px rgba(220, 38, 38, 0.15),
+                inset 0 1px 0 rgba(254, 202, 202, 0.12);
+        }
+
+        /* Rectangular Banner Container Glow */
+        .banner-box {
+            box-shadow: 
+                0 10px 30px -5px rgba(0, 0, 0, 0.85),
+                0 0 25px rgba(239, 68, 68, 0.35);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .banner-box:hover {
+            box-shadow: 
+                0 14px 35px -5px rgba(0, 0, 0, 0.9),
+                0 0 35px rgba(239, 68, 68, 0.55);
+        }
+
+        /* Primary Crimson Action Button */
+        .btn-crimson {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 50%, #7f1d1d 100%);
+            border: 1px solid rgba(252, 165, 165, 0.45);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-crimson:hover:not(:disabled) {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 50%, #991b1b 100%);
+            border-color: rgba(254, 202, 202, 0.8);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.65);
+            transform: translateY(-1px);
+        }
+
+        .btn-crimson:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        /* Locked Verify Button State */
+        .btn-verify-locked {
+            background: linear-gradient(180deg, rgba(45, 14, 19, 0.8) 0%, rgba(26, 7, 10, 0.9) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: rgba(254, 202, 202, 0.45);
+            box-shadow: none;
+        }
+
+        /* Unlocked Pulsing Verify / Download Button */
+        .btn-crimson-ready {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%) !important;
+            border: 1px solid rgba(254, 226, 226, 0.9) !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 28px rgba(239, 68, 68, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            animation: crimson-pulse 1.8s infinite;
+        }
+
+        @keyframes crimson-pulse {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(239, 68, 68, 0.6);
+                transform: scale(1);
             }
-          } else {
-            updateAllUI();
-            showToast("ആഡ് മുഴുവനായി കണ്ടാൽ മാത്രമേ അടുത്തതിലേക്ക് പോവുകയുള്ളൂ.");
-          }
-        })
-        .catch(function(err) {
-          activePlayingSlot = null;
-          updateAllUI();
-          showToast("ആഡ് ലോഡ് ചെയ്യുന്നതിൽ തടസ്സം നേരിട്ടു. വീണ്ടും ശ്രമിക്കുക.");
-        });
-    } catch (e) {
-      activePlayingSlot = null;
-      updateAllUI();
-      showToast("ആഡ് സിസ്റ്റം എറർ. വീണ്ടും ശ്രമിക്കുക.");
-    }
-  };
+            50% {
+                box-shadow: 0 0 34px rgba(248, 113, 113, 0.95);
+                transform: scale(1.015);
+            }
+        }
 
-  updateAllUI();
-})();
-</script>
+        /* Shimmer Sweep Animation */
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.18) 50%,
+                transparent 70%
+            );
+            transform: rotate(30deg);
+            animation: shimmer-sweep 3.2s infinite;
+        }
+
+        @keyframes shimmer-sweep {
+            0% { transform: translate(-100%, -100%) rotate(30deg); }
+            100% { transform: translate(100%, 100%) rotate(30deg); }
+        }
+
+        /* Segmented Step Pill Transition */
+        .step-pill {
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .step-pill-active {
+            background: linear-gradient(90deg, #ef4444, #f87171);
+            border-color: #fecaca;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+            transform: scaleY(1.15);
+        }
+
+        /* Ambient Glowing Orbs */
+        .orb-top {
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.28) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: orb-breathe 6s ease-in-out infinite alternate;
+        }
+
+        .orb-bottom {
+            background: radial-gradient(circle, rgba(153, 27, 27, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: orb-breathe 8s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes orb-breathe {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 0.95; transform: scale(1.12); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen p-4 select-none relative">
+
+    <!-- Floating Red Embers Canvas -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Ambient Crimson Lighting Orbs -->
+    <div class="orb-top fixed -top-24 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] rounded-full pointer-events-none z-0"></div>
+    <div class="orb-bottom fixed -bottom-16 right-0 w-96 h-96 rounded-full pointer-events-none z-0"></div>
+
+    <!-- Main Centered Portal Wrapper -->
+    <div class="w-full max-w-md my-auto flex flex-col items-center z-10 py-3">
+
+        <!-- Top Brand Header -->
+        <div class="text-center mb-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/70 border border-red-500/35 text-red-300 text-[10px] font-bold tracking-[0.2em] uppercase mb-2 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                KAVYA PRIVATE VIDEO 
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white title-glow tracking-wider uppercase leading-none">
+                FREE LINKS 
+            </h1>
+            <p class="text-[11px] font-semibold text-red-200/70 tracking-[0.22em] uppercase mt-1">
+                VIRAL HUB PORTAL 
+            </p>
+        </div>
+
+        <!-- Main Glassmorphism Container -->
+        <div class="w-full crimson-card rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
+            
+            <!-- Top Subtle Accent Line -->
+            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-80"></div>
+
+            <!-- Wide Rectangular Center Image Container -->
+            <div class="banner-box w-full aspect-[16/9] rounded-2xl overflow-hidden mb-5 relative border-2 border-red-500/45 bg-black flex items-center justify-center group">
+                <img 
+                    id="centerImage" 
+                    src="https://i.ibb.co/Q7bFGkQg/b5590eff-efb3-4ff7-b791-cd706aea9a6e.jpg" 
+                    onerror="this.src='https://placehold.co/640x360/1f070b/ef4444?text=4DR+X+SENSI+VIP'"
+                    alt="4DR X SENSI Banner" 
+                    class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <!-- Vignette & Crimson Tint Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d0406] via-transparent to-red-950/20 pointer-events-none"></div>
+                
+                <!-- Top-Left Live Tag -->
+                <div class="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-md border border-red-500/40 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-fire text-red-500 text-[10px]"></i>
+                    <span class="text-[10px] font-gaming font-bold tracking-wider text-red-100 uppercase">PRO CONFIG V8</span>
+                </div>
+
+                <!-- Bottom-Right Status Pill on Banner -->
+                <div id="bannerStatusBadge" class="absolute bottom-2.5 right-2.5 bg-red-950/85 backdrop-blur-md border border-red-500/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                    <i id="bannerLockIcon" class="fa-solid fa-lock text-red-400 text-[10px]"></i>
+                    <span id="bannerLockText" class="text-[10px] font-bold text-red-200 uppercase tracking-wide">LOCKED</span>
+                </div>
+            </div>
+
+            <!-- Task Title & Description -->
+            <h2 class="text-lg sm:text-xl font-extrabold text-white mb-1 tracking-tight">
+                Complete 8 Ads to Unlock Video
+            </h2>
+            <p class="text-xs text-red-200/70 mb-4 max-w-xs leading-relaxed">
+                Watch all <span class="text-red-400 font-bold">8 sponsor ads</span> below, then click <span class="text-white font-semibold">Verify Task</span> to claim your video.
+            </p>
+
+            <!-- Upgraded 8-Step Ads Progress Section -->
+            <div class="w-full bg-[#120407]/90 border border-red-500/25 rounded-2xl p-3.5 mb-5 shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="font-bold text-red-200/90 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt text-red-500"></i>
+                        <span id="adCounterLabel">Ads Watched: 0 / 8</span>
+                    </span>
+                    <span id="adPercentLabel" class="font-gaming font-extrabold text-sm text-red-400">0%</span>
+                </div>
+
+                <!-- Smooth Linear Progress Bar -->
+                <div class="w-full bg-black/80 border border-red-500/20 rounded-full h-2.5 mb-3 overflow-hidden p-0.5">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-rose-400 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                </div>
+
+                <!-- 8 Segmented Visual Step Indicators -->
+                <div id="stepPillsContainer" class="grid grid-cols-8 gap-1.5">
+                    <div id="step-1" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                    <div id="step-2" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                    <div id="step-3" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                    <div id="step-4" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                    <div id="step-5" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                    <div id="step-6" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                    <div id="step-7" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                    <div id="step-8" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="w-full space-y-3">
+                
+                <!-- Button 1: Watch Ad (1 to 8) -->
+                <button id="unlockBtn" onclick="handleWatchAd()" class="w-full btn-crimson shimmer py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-xl cursor-pointer">
+                    <i id="unlockIcon" class="fa-solid fa-play text-xs text-red-100"></i>
+                    <span id="unlockBtnText">Watch Ad (0/8)</span>
+                </button>
+
+                <!-- Button 2: Verify Task -->
+                <button id="verifyBtn" onclick="handleVerifyTask()" class="w-full btn-verify-locked py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center space-x-2.5 transition-all cursor-pointer">
+                    <i id="verifyIcon" class="fa-solid fa-shield-halved text-sm"></i>
+                    <span id="verifyBtnText">Verify Task (Locked)</span>
+                </button>
+
+            </div>
+
+            <!-- Quick Reset Option (Useful for re-testing) -->
+            <button id="resetProgressBtn" onclick="resetProgress()" class="hidden mt-3 text-[11px] text-red-300/60 hover:text-red-300 underline transition-colors">
+                Reset Progress
+            </button>
+
+        </div>
+
+        <!-- Security Footer -->
+        <div class="flex items-center justify-center gap-2 text-[11px] text-red-200/45 mt-4 font-medium">
+            <i class="fa-solid fa-shield-check text-red-500/70"></i>
+            <span>KAVYA PRIVATE Verified Server</span>
+        </div>
+
+    </div>
+
+    <!-- Interactive Sponsor Ad Simulation Modal (For Browser Preview / Fallback) -->
+    <div id="adSimModal" class="fixed inset-0 backdrop-blur-md bg-black/85 hidden items-center justify-center p-4 z-50 transition-opacity duration-300">
+        <div class="bg-[#18060a] border border-red-500/50 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-600 via-rose-400 to-red-600"></div>
+            
+            <div class="flex items-center justify-between text-[11px] text-red-300/80 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-950 border border-red-500/30 font-bold uppercase tracking-wider">
+                    Sponsor Ad <span id="simAdNumber">1</span>/8
+                </span>
+                <span id="simAdCountdownText" class="font-gaming font-bold text-sm text-red-400">3s</span>
+            </div>
+
+            <div class="w-full aspect-video rounded-2xl bg-gradient-to-br from-red-950 via-[#1f070c] to-black border border-red-500/30 flex flex-col items-center justify-center p-4 mb-5 relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 text-xl mb-2 animate-bounce">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <p class="font-gaming font-bold text-base text-white tracking-wide uppercase"> VIP BOOST</p>
+                <p class="text-[11px] text-red-200/60 mt-0.5">Loading sponsor reward verification...</p>
+            </div>
+
+            <button id="simAdClaimBtn" disabled onclick="completeSimulatedAd()" class="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-red-950/70 text-red-300/50 border border-red-800/50 cursor-not-allowed transition-all">
+                Please wait 3s...
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Popup -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-[#1f070b] border border-red-500/50 text-red-50 text-xs sm:text-sm rounded-2xl py-3.5 px-4 shadow-2xl flex items-center space-x-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-red-400 text-base flex-shrink-0"></i>
+        <span id="toastMessage" class="flex-grow font-semibold">Watch all 8 ads first.</span>
+    </div>
+
+    <!-- Final Verification & Download Modal -->
+    <div id="downloadModal" class="fixed inset-0 backdrop-blur-md bg-black/85 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-[#1a0509] border border-red-500/60 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl transform scale-90 transition-transform duration-300 relative overflow-hidden" id="modalContent">
+            
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent"></div>
+
+            <div class="w-16 h-16 bg-red-600/20 border border-red-500/40 rounded-2xl flex items-center justify-center mx-auto mb-4 text-red-400 text-2xl shadow-lg">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h3 class="font-gaming text-2xl font-extrabold text-white mb-1 tracking-wide uppercase">Verification Passed!</h3>
+            <p class="text-xs text-red-200/75 mb-6 leading-relaxed">
+                All 8 sponsor tasks verified! Your <span class="text-white font-bold">KAVYA LEAKS </span> premium package is ready to download.
+            </p>
+
+            <a id="downloadLink" href="https://t.me/+kl1zyvK85n42Yjk9" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="w-full btn-crimson-ready py-3.5 px-4 rounded-2xl font-bold text-sm text-white flex items-center justify-center space-x-2 shadow-xl transition-all">
+                <i class="fa-solid fa-download"></i>
+                <span>Download FREE LEAKS File</span>
+            </a>
+
+            <button onclick="closeModal()" class="mt-4 text-xs font-semibold text-red-300/60 hover:text-white transition-colors py-1">
+                Close Window
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Application Controller -->
+    <script>
+        // 8 Adsgram Block IDs
+        const ADSGRAM_BLOCK_IDS = [
+            "int-64569", // Ad 1
+            "int-64570",     // Ad 2
+            "int-64571", // Ad 3
+            "64572",     // Ad 4
+            "int-64573", // Ad 5
+            "int-64574",     // Ad 6
+            "64575",     // Ad 7
+            "64576"      // Ad 8
+        ];
+
+        const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 8 Ads
+        const FILE_DOWNLOAD_URL = "https://t.me/+WeoWsbHR54tmOTI1";
+
+        let currentAdStep = 0;
+        let isAdLoading = false;
+        let coolDownTimer = 0;
+        let coolDownInterval = null;
+        let simTimerInterval = null;
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            initTelegramSDK();
+            initBackgroundParticles();
+            updateUI();
+        });
+
+        // 1. Telegram WebApp SDK Configuration (Red Theme Sync)
+        function initTelegramSDK() {
+            try {
+                if (window.Telegram && window.Telegram.WebApp) {
+                    const tg = window.Telegram.WebApp;
+                    tg.ready();
+                    tg.expand();
+                    if (tg.setHeaderColor) tg.setHeaderColor('#0d0406');
+                    if (tg.setBackgroundColor) tg.setBackgroundColor('#0d0406');
+                }
+            } catch (e) {
+                console.warn("Telegram WebApp SDK not available in standalone browser.");
+            }
+        }
+
+        // 2. Watch Ad Handler (Supports Adsgram SDK + Preview Fallback)
+        function handleWatchAd() {
+            if (isAdLoading || coolDownTimer > 0) return;
+
+            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                showToast("All 8 ads completed! Click 'Verify Task' now.", "success");
+                return;
+            }
+
+            const currentBlockId = ADSGRAM_BLOCK_IDS[currentAdStep];
+            isAdLoading = true;
+
+            const unlockBtnText = document.getElementById('unlockBtnText');
+            const unlockIcon = document.getElementById('unlockIcon');
+            unlockBtnText.innerText = `Loading Ad ${currentAdStep + 1}/8...`;
+            unlockIcon.className = "fa-solid fa-spinner fa-spin text-xs text-red-100";
+
+            // Attempt live Adsgram SDK inside Telegram environment
+            if (window.Adsgram && !isPreviewEnvironment()) {
+                try {
+                    const AdController = window.Adsgram.init({ blockId: currentBlockId });
+                    AdController.show().then(() => {
+                        onAdSuccess();
+                    }).catch((err) => {
+                        console.warn("Adsgram interrupted or fallback:", err);
+                        showToast("Ad skipped or unavailable. Try again.", "error");
+                        resetAdBtnState();
+                    });
+                    return;
+                } catch (err) {
+                    console.error("Adsgram init error:", err);
+                }
+            }
+
+            // Interactive Preview / Browser Simulation Modal
+            openSimulatedAdModal(currentAdStep + 1);
+        }
+
+        // Detect if running in local/web preview outside Telegram Mini App
+        function isPreviewEnvironment() {
+            const hasTgInitData = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData;
+            return !hasTgInitData;
+        }
+
+        // 3. Simulated Ad Modal for Smooth Live Preview Testing
+        function openSimulatedAdModal(adNum) {
+            const modal = document.getElementById('adSimModal');
+            const adNumSpan = document.getElementById('simAdNumber');
+            const countdownText = document.getElementById('simAdCountdownText');
+            const claimBtn = document.getElementById('simAdClaimBtn');
+
+            adNumSpan.innerText = adNum;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            let secondsLeft = 3;
+            countdownText.innerText = `${secondsLeft}s`;
+            claimBtn.disabled = true;
+            claimBtn.className = "w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-red-950/70 text-red-300/50 border border-red-800/50 cursor-not-allowed transition-all";
+            claimBtn.innerText = `Please wait ${secondsLeft}s...`;
+
+            clearInterval(simTimerInterval);
+            simTimerInterval = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft > 0) {
+                    countdownText.innerText = `${secondsLeft}s`;
+                    claimBtn.innerText = `Please wait ${secondsLeft}s...`;
+                } else {
+                    clearInterval(simTimerInterval);
+                    countdownText.innerText = "READY";
+                    claimBtn.disabled = false;
+                    claimBtn.className = "w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm btn-crimson-ready cursor-pointer transition-all";
+                    claimBtn.innerHTML = `<i class="fa-solid fa-check mr-1.5"></i> Claim Ad ${adNum}/8 Reward`;
+                }
+            }, 1000);
+        }
+
+        function completeSimulatedAd() {
+            const modal = document.getElementById('adSimModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            onAdSuccess();
+        }
+
+        // 4. Handle Successful Ad View
+        function onAdSuccess() {
+            currentAdStep++;
+            isAdLoading = false;
+            updateUI();
+
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+                window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+            }
+
+            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                triggerConfetti();
+                showToast("8/8 Ads Completed! Click 'Verify Task' to unlock.", "success");
+            } else {
+                showToast(`Ad ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
+                startCoolDown();
+            }
+        }
+
+        // Short 3-second cooldown between ads to prevent accidental double-clicks
+        function startCoolDown() {
+            coolDownTimer = 3;
+            updateUI();
+
+            if (coolDownInterval) clearInterval(coolDownInterval);
+            coolDownInterval = setInterval(() => {
+                coolDownTimer--;
+                updateUI();
+                if (coolDownTimer <= 0) {
+                    clearInterval(coolDownInterval);
+                }
+            }, 1000);
+        }
+
+        function resetAdBtnState() {
+            isAdLoading = false;
+            updateUI();
+        }
+
+        // 5. Verify Task Button Logic
+        function handleVerifyTask() {
+            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+                    window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+                }
+                openModal();
+            } else {
+                const remaining = TOTAL_ADS_REQUIRED - currentAdStep;
+                showToast(`Locked! Watch ${remaining} more ad${remaining > 1 ? 's' : ''} to verify.`, "error");
+            }
+        }
+
+        // 6. Refresh All Visual UI States
+        function updateUI() {
+            const unlockBtnText = document.getElementById('unlockBtnText');
+            const unlockIcon = document.getElementById('unlockIcon');
+            const unlockBtn = document.getElementById('unlockBtn');
+            const verifyBtn = document.getElementById('verifyBtn');
+            const verifyBtnText = document.getElementById('verifyBtnText');
+            const verifyIcon = document.getElementById('verifyIcon');
+            const progressBar = document.getElementById('progressBar');
+            const adCounterLabel = document.getElementById('adCounterLabel');
+            const adPercentLabel = document.getElementById('adPercentLabel');
+            const bannerLockIcon = document.getElementById('bannerLockIcon');
+            const bannerLockText = document.getElementById('bannerLockText');
+            const bannerStatusBadge = document.getElementById('bannerStatusBadge');
+            const resetBtn = document.getElementById('resetProgressBtn');
+
+            const percentage = Math.min(Math.round((currentAdStep / TOTAL_ADS_REQUIRED) * 100), 100);
+            progressBar.style.width = `${percentage}%`;
+            adCounterLabel.innerText = `Ads Watched: ${currentAdStep} / ${TOTAL_ADS_REQUIRED}`;
+            adPercentLabel.innerText = `${percentage}%`;
+
+            // Update 8 Segmented Step Pills
+            for (let i = 1; i <= TOTAL_ADS_REQUIRED; i++) {
+                const pill = document.getElementById(`step-${i}`);
+                if (pill) {
+                    if (i <= currentAdStep) {
+                        pill.classList.add('step-pill-active');
+                    } else {
+                        pill.classList.remove('step-pill-active');
+                    }
+                }
+            }
+
+            if (currentAdStep > 0) {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+
+            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
+                // All 8 Ads Completed State
+                unlockBtnText.innerText = `All Ads Completed (${TOTAL_ADS_REQUIRED}/${TOTAL_ADS_REQUIRED})`;
+                unlockIcon.className = "fa-solid fa-circle-check text-xs text-red-200";
+                unlockBtn.classList.remove('shimmer');
+                unlockBtn.classList.add('opacity-65');
+
+                // Unlock Verify Task Button
+                verifyBtn.classList.remove('btn-verify-locked');
+                verifyBtn.classList.add('btn-crimson-ready');
+                verifyIcon.className = "fa-solid fa-unlock-keyhole text-sm text-white";
+                verifyBtnText.innerText = "Verify Task & Download";
+
+                // Update Banner Badge
+                bannerLockIcon.className = "fa-solid fa-lock-open text-emerald-400 text-[10px]";
+                bannerLockText.innerText = "READY";
+                bannerLockText.className = "text-[10px] font-bold text-emerald-300 uppercase tracking-wide";
+                bannerStatusBadge.className = "absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-md border border-emerald-500/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5";
+            } else if (coolDownTimer > 0) {
+                unlockBtnText.innerText = `Next Ad in ${coolDownTimer}s...`;
+                unlockIcon.className = "fa-solid fa-hourglass-half text-xs text-red-200";
+                unlockBtn.classList.add('opacity-75');
+            } else {
+                unlockBtnText.innerText = `Watch Ad (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
+                unlockIcon.className = "fa-solid fa-play text-xs text-red-100";
+                unlockBtn.classList.remove('opacity-75');
+                unlockBtn.classList.add('shimmer');
+
+                verifyBtn.classList.add('btn-verify-locked');
+                verifyBtn.classList.remove('btn-crimson-ready');
+                verifyIcon.className = "fa-solid fa-shield-halved text-sm";
+                verifyBtnText.innerText = `Verify Task (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
+
+                bannerLockIcon.className = "fa-solid fa-lock text-red-400 text-[10px]";
+                bannerLockText.innerText = "LOCKED";
+                bannerLockText.className = "text-[10px] font-bold text-red-200 uppercase tracking-wide";
+                bannerStatusBadge.className = "absolute bottom-2.5 right-2.5 bg-red-950/85 backdrop-blur-md border border-red-500/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5";
+            }
+        }
+
+        function resetProgress() {
+            currentAdStep = 0;
+            coolDownTimer = 0;
+            clearInterval(coolDownInterval);
+            updateUI();
+            showToast("Progress reset to 0/8.", "info");
+        }
+
+        // 7. Toast Notification System
+        let toastTimeout;
+        function showToast(message, type = "info") {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.innerText = message;
+
+            if (type === "error") {
+                toastIcon.className = "fa-solid fa-triangle-exclamation text-rose-400 text-base flex-shrink-0";
+            } else if (type === "success") {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-base flex-shrink-0";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-info text-red-400 text-base flex-shrink-0";
+            }
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3000);
+        }
+
+        // 8. Verification Passed Modal
+        function openModal() {
+            const modal = document.getElementById('downloadModal');
+            const modalContent = document.getElementById('modalContent');
+            const downloadLink = document.getElementById('downloadLink');
+
+            downloadLink.href = FILE_DOWNLOAD_URL;
+            modal.classList.remove('hidden');
+
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-90');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('downloadModal');
+            const modalContent = document.getElementById('modalContent');
+
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+            modal.classList.add('opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 9. Crimson Confetti Celebration
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 95,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#ef4444', '#dc2626', '#f87171', '#fca5a5', '#ffffff']
+                });
+            }
+        }
+
+        // 10. Floating Crimson Particles Background
+        function initBackgroundParticles() {
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = Array.from({ length: 38 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.8 + 0.6,
+                color: Math.random() > 0.4 ? 'rgba(239, 68, 68, ' : 'rgba(220, 38, 38, ',
+                alpha: Math.random() * 0.55 + 0.2,
+                vy: -Math.random() * 0.45 - 0.15,
+                vx: (Math.random() - 0.5) * 0.2
+            }));
+
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    if (p.y < 0) {
+                        p.y = canvas.height;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.fill();
+                });
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+    </script>
 </body>
 </html>
