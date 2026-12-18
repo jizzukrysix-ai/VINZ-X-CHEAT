@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KAVYA VIRAL LEAKS HUB</title>
+    <title>AI ANANDHU — Prompt Vault</title>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <!-- Adsgram SDK -->
-    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+    <script id="adsgram-sdk" src="https://sad.adsgram.ai/js/sad.min.js"></script>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,18 +27,19 @@
 
     <style>
         :root {
-            --bg-obsidian: #0d0406;
-            --card-crimson: rgba(28, 8, 12, 0.88);
-            --accent-red: #ef4444;
-            --deep-red: #991b1b;
+            --bg-void: #090412;
+            --card-purple: rgba(24, 10, 44, 0.9);
+            --accent-purple: #a855f7;
+            --neon-violet: #c084fc;
+            --deep-purple: #581c87;
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg-obsidian);
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.18) 0%, transparent 60%),
-                radial-gradient(circle at 85% 90%, rgba(153, 27, 27, 0.15) 0%, transparent 50%);
+            background-color: var(--bg-void);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.22) 0%, transparent 60%),
+                radial-gradient(circle at 85% 90%, rgba(126, 34, 206, 0.18) 0%, transparent 52%);
             color: #f8fafc;
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
@@ -50,87 +51,87 @@
             font-family: 'Rajdhani', sans-serif;
         }
 
-        /* Neon Crimson Title Glow */
+        /* Neon Purple Title Glow */
         .title-glow {
             font-family: 'Rajdhani', sans-serif;
             letter-spacing: 2.5px;
-            text-shadow: 
-                0 0 15px rgba(239, 68, 68, 0.75),
-                0 0 35px rgba(220, 38, 38, 0.45),
-                0 0 60px rgba(153, 27, 27, 0.3);
+            text-shadow:
+                0 0 14px rgba(192, 132, 252, 0.85),
+                0 0 34px rgba(168, 85, 247, 0.55),
+                0 0 64px rgba(126, 34, 206, 0.4);
         }
 
-        /* Crimson Glassmorphism Card */
-        .crimson-card {
-            background: linear-gradient(165deg, rgba(38, 10, 15, 0.9) 0%, rgba(16, 4, 7, 0.96) 100%);
+        /* Purple Glassmorphism Card */
+        .purple-card {
+            background: linear-gradient(165deg, rgba(34, 13, 62, 0.92) 0%, rgba(12, 5, 24, 0.97) 100%);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(239, 68, 68, 0.35);
-            box-shadow: 
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            box-shadow:
                 0 25px 50px -12px rgba(0, 0, 0, 0.95),
-                0 0 35px rgba(220, 38, 38, 0.15),
-                inset 0 1px 0 rgba(254, 202, 202, 0.12);
+                0 0 38px rgba(168, 85, 247, 0.2),
+                inset 0 1px 0 rgba(233, 213, 255, 0.16);
         }
 
         /* Rectangular Banner Container Glow */
         .banner-box {
-            box-shadow: 
+            box-shadow:
                 0 10px 30px -5px rgba(0, 0, 0, 0.85),
-                0 0 25px rgba(239, 68, 68, 0.35);
+                0 0 28px rgba(168, 85, 247, 0.42);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .banner-box:hover {
-            box-shadow: 
-                0 14px 35px -5px rgba(0, 0, 0, 0.9),
-                0 0 35px rgba(239, 68, 68, 0.55);
+            box-shadow:
+                0 14px 36px -5px rgba(0, 0, 0, 0.92),
+                0 0 42px rgba(192, 132, 252, 0.65);
         }
 
-        /* Primary Crimson Action Button */
-        .btn-crimson {
-            background: linear-gradient(135deg, #dc2626 0%, #991b1b 50%, #7f1d1d 100%);
-            border: 1px solid rgba(252, 165, 165, 0.45);
-            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        /* Primary Purple Action Button */
+        .btn-purple {
+            background: linear-gradient(135deg, #9333ea 0%, #7e22ce 50%, #581c87 100%);
+            border: 1px solid rgba(216, 180, 254, 0.5);
+            box-shadow: 0 6px 22px rgba(147, 51, 234, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
         }
 
-        .btn-crimson:hover:not(:disabled) {
-            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 50%, #991b1b 100%);
-            border-color: rgba(254, 202, 202, 0.8);
-            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.65);
+        .btn-purple:hover:not(:disabled) {
+            background: linear-gradient(135deg, #a855f7 0%, #9333ea 50%, #6b21a8 100%);
+            border-color: rgba(243, 232, 255, 0.85);
+            box-shadow: 0 8px 28px rgba(168, 85, 247, 0.72);
             transform: translateY(-1px);
         }
 
-        .btn-crimson:active:not(:disabled) {
+        .btn-purple:active:not(:disabled) {
             transform: scale(0.98);
         }
 
         /* Locked Verify Button State */
         .btn-verify-locked {
-            background: linear-gradient(180deg, rgba(45, 14, 19, 0.8) 0%, rgba(26, 7, 10, 0.9) 100%);
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            color: rgba(254, 202, 202, 0.45);
+            background: linear-gradient(180deg, rgba(36, 14, 62, 0.82) 0%, rgba(17, 7, 30, 0.92) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.22);
+            color: rgba(233, 213, 255, 0.45);
             box-shadow: none;
         }
 
         /* Unlocked Pulsing Verify / Download Button */
-        .btn-crimson-ready {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%) !important;
-            border: 1px solid rgba(254, 226, 226, 0.9) !important;
+        .btn-purple-ready {
+            background: linear-gradient(135deg, #c084fc 0%, #9333ea 52%, #7e22ce 100%) !important;
+            border: 1px solid rgba(243, 232, 255, 0.92) !important;
             color: #ffffff !important;
-            box-shadow: 0 0 28px rgba(239, 68, 68, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-            animation: crimson-pulse 1.8s infinite;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            animation: purple-pulse 1.8s infinite;
         }
 
-        @keyframes crimson-pulse {
+        @keyframes purple-pulse {
             0%, 100% {
-                box-shadow: 0 0 18px rgba(239, 68, 68, 0.6);
+                box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
                 transform: scale(1);
             }
             50% {
-                box-shadow: 0 0 34px rgba(248, 113, 113, 0.95);
+                box-shadow: 0 0 36px rgba(216, 180, 254, 0.98);
                 transform: scale(1.015);
             }
         }
@@ -146,7 +147,7 @@
             background: linear-gradient(
                 60deg,
                 transparent 30%,
-                rgba(255, 255, 255, 0.18) 50%,
+                rgba(255, 255, 255, 0.2) 50%,
                 transparent 70%
             );
             transform: rotate(30deg);
@@ -164,35 +165,46 @@
         }
 
         .step-pill-active {
-            background: linear-gradient(90deg, #ef4444, #f87171);
-            border-color: #fecaca;
-            box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
-            transform: scaleY(1.15);
+            background: linear-gradient(90deg, #9333ea, #d8b4fe);
+            border-color: #f3e8ff;
+            box-shadow: 0 0 14px rgba(192, 132, 252, 0.9);
+            transform: scaleY(1.2);
         }
 
         /* Ambient Glowing Orbs */
         .orb-top {
-            background: radial-gradient(circle, rgba(220, 38, 38, 0.28) 0%, rgba(0, 0, 0, 0) 70%);
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
             animation: orb-breathe 6s ease-in-out infinite alternate;
         }
 
         .orb-bottom {
-            background: radial-gradient(circle, rgba(153, 27, 27, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+            background: radial-gradient(circle, rgba(107, 33, 168, 0.28) 0%, rgba(0, 0, 0, 0) 70%);
             animation: orb-breathe 8s ease-in-out infinite alternate-reverse;
         }
 
         @keyframes orb-breathe {
             0% { opacity: 0.45; transform: scale(0.92); }
-            100% { opacity: 0.95; transform: scale(1.12); }
+            100% { opacity: 0.98; transform: scale(1.14); }
+        }
+
+        /* Bait element for cosmetic AdBlock detection */
+        .adsbox, .ad-banner, .adsbygoogle {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
         }
     </style>
 </head>
 <body class="flex flex-col items-center justify-between min-h-screen p-4 select-none relative">
 
-    <!-- Floating Red Embers Canvas -->
+    <!-- Bait elements for AdBlock check #2 -->
+    <div id="adblock-bait" class="adsbox ad-banner" aria-hidden="true">ad</div>
+
+    <!-- Floating Purple Particles Canvas -->
     <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Ambient Crimson Lighting Orbs -->
+    <!-- Ambient Purple Lighting Orbs -->
     <div class="orb-top fixed -top-24 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] rounded-full pointer-events-none z-0"></div>
     <div class="orb-bottom fixed -bottom-16 right-0 w-96 h-96 rounded-full pointer-events-none z-0"></div>
 
@@ -201,92 +213,102 @@
 
         <!-- Top Brand Header -->
         <div class="text-center mb-4">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/70 border border-red-500/35 text-red-300 text-[10px] font-bold tracking-[0.2em] uppercase mb-2 shadow-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
-                KAVYA PRIVATE VIDEO 
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-950/80 border border-purple-400/40 text-purple-200 text-[10px] font-bold tracking-[0.2em] uppercase mb-2 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping"></span>
+                AI ANANDHU VAULT
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold text-white title-glow tracking-wider uppercase leading-none">
-                FREE LINKS 
+                AI PROMPTS
             </h1>
-            <p class="text-[11px] font-semibold text-red-200/70 tracking-[0.22em] uppercase mt-1">
-                VIRAL HUB PORTAL 
+            <p class="text-[11px] font-semibold text-purple-200/75 tracking-[0.22em] uppercase mt-1">
+                COPY-PASTE STUDIO HUB
             </p>
         </div>
 
+        <!-- AdBlock Warning Banner (Shown if any of the 4 guards trigger) -->
+        <div id="adblockBanner" class="hidden w-full mb-3 bg-fuchsia-950/75 border border-fuchsia-400/50 rounded-2xl p-3 text-left shadow-lg">
+            <div class="flex items-start gap-2.5">
+                <i class="fa-solid fa-ban text-fuchsia-300 mt-0.5 text-sm"></i>
+                <div class="flex-1">
+                    <p class="text-xs font-bold text-white">AdBlock Detected (4-Layer Guard)</p>
+                    <p id="adblockReason" class="text-[11px] text-purple-200/80 mt-0.5">
+                        Disable AdBlock / DNS shield and tap Recheck to unlock prompts.
+                    </p>
+                </div>
+                <button onclick="runAdBlockGuard(true)" class="px-2.5 py-1 rounded-lg bg-purple-600/80 hover:bg-purple-500 text-[10px] font-bold text-white uppercase">
+                    Recheck
+                </button>
+            </div>
+        </div>
+
         <!-- Main Glassmorphism Container -->
-        <div class="w-full crimson-card rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
-            
+        <div class="w-full purple-card rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
+
             <!-- Top Subtle Accent Line -->
-            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-80"></div>
+            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-90"></div>
 
             <!-- Wide Rectangular Center Image Container -->
-            <div class="banner-box w-full aspect-[16/9] rounded-2xl overflow-hidden mb-5 relative border-2 border-red-500/45 bg-black flex items-center justify-center group">
-                <img 
-                    id="centerImage" 
-                    src="https://i.ibb.co/Q7bFGkQg/b5590eff-efb3-4ff7-b791-cd706aea9a6e.jpg" 
-                    onerror="this.src='https://placehold.co/640x360/1f070b/ef4444?text=4DR+X+SENSI+VIP'"
-                    alt="4DR X SENSI Banner" 
+            <div class="banner-box w-full aspect-[16/9] rounded-2xl overflow-hidden mb-5 relative border-2 border-purple-400/45 bg-black flex items-center justify-center group">
+                <img
+                    id="centerImage"
+                    src="https://i.ibb.co/Q7bFGkQg/b5590eff-efb3-4ff7-b791-cd706aea9a6e.jpg"
+                    onerror="this.src='https://placehold.co/640x360/1b0936/c084fc?text=AI+ANANDHU+PROMPTS'"
+                    alt="AI Anandhu Prompts Banner"
                     class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
-                <!-- Vignette & Crimson Tint Overlay -->
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0d0406] via-transparent to-red-950/20 pointer-events-none"></div>
-                
-                <!-- Top-Left Live Tag -->
-                <div class="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-md border border-red-500/40 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
-                    <i class="fa-solid fa-fire text-red-500 text-[10px]"></i>
-                    <span class="text-[10px] font-gaming font-bold tracking-wider text-red-100 uppercase">PRO CONFIG V8</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#090412] via-transparent to-purple-950/25 pointer-events-none"></div>
+
+                <!-- Top-Left Tag -->
+                <div class="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-md border border-purple-400/45 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-purple-300 text-[10px]"></i>
+                    <span class="text-[10px] font-gaming font-bold tracking-wider text-purple-100 uppercase">PROMPT PACK V4</span>
                 </div>
 
-                <!-- Bottom-Right Status Pill on Banner -->
-                <div id="bannerStatusBadge" class="absolute bottom-2.5 right-2.5 bg-red-950/85 backdrop-blur-md border border-red-500/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
-                    <i id="bannerLockIcon" class="fa-solid fa-lock text-red-400 text-[10px]"></i>
-                    <span id="bannerLockText" class="text-[10px] font-bold text-red-200 uppercase tracking-wide">LOCKED</span>
+                <!-- Bottom-Right Status Pill -->
+                <div id="bannerStatusBadge" class="absolute bottom-2.5 right-2.5 bg-purple-950/85 backdrop-blur-md border border-purple-400/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                    <i id="bannerLockIcon" class="fa-solid fa-lock text-purple-300 text-[10px]"></i>
+                    <span id="bannerLockText" class="text-[10px] font-bold text-purple-100 uppercase tracking-wide">LOCKED</span>
                 </div>
             </div>
 
             <!-- Task Title & Description -->
             <h2 class="text-lg sm:text-xl font-extrabold text-white mb-1 tracking-tight">
-                Complete 8 Ads to Unlock Video
+                Complete 4 Ads to Unlock Prompts
             </h2>
-            <p class="text-xs text-red-200/70 mb-4 max-w-xs leading-relaxed">
-                Watch all <span class="text-red-400 font-bold">8 sponsor ads</span> below, then click <span class="text-white font-semibold">Verify Task</span> to claim your video.
+            <p class="text-xs text-purple-200/75 mb-4 max-w-xs leading-relaxed">
+                Watch <span class="text-purple-300 font-bold">4 sponsor ads</span> with AdBlock off, then tap <span class="text-white font-semibold">Verify Task</span> to claim your AI prompt pack.
             </p>
 
-            <!-- Upgraded 8-Step Ads Progress Section -->
-            <div class="w-full bg-[#120407]/90 border border-red-500/25 rounded-2xl p-3.5 mb-5 shadow-inner">
+            <!-- 4-Step Ads Progress Section -->
+            <div class="w-full bg-[#110622]/90 border border-purple-400/25 rounded-2xl p-3.5 mb-5 shadow-inner">
                 <div class="flex items-center justify-between text-xs mb-2">
-                    <span class="font-bold text-red-200/90 flex items-center gap-1.5">
-                        <i class="fa-solid fa-bolt text-red-500"></i>
-                        <span id="adCounterLabel">Ads Watched: 0 / 8</span>
+                    <span class="font-bold text-purple-200/90 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt text-purple-400"></i>
+                        <span id="adCounterLabel">Ads Watched: 0 / 4</span>
                     </span>
-                    <span id="adPercentLabel" class="font-gaming font-extrabold text-sm text-red-400">0%</span>
+                    <span id="adPercentLabel" class="font-gaming font-extrabold text-sm text-purple-300">0%</span>
                 </div>
 
                 <!-- Smooth Linear Progress Bar -->
-                <div class="w-full bg-black/80 border border-red-500/20 rounded-full h-2.5 mb-3 overflow-hidden p-0.5">
-                    <div id="progressBar" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-rose-400 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                <div class="w-full bg-black/80 border border-purple-400/20 rounded-full h-2.5 mb-3 overflow-hidden p-0.5">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-purple-700 via-purple-500 to-fuchsia-300 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
                 </div>
 
-                <!-- 8 Segmented Visual Step Indicators -->
-                <div id="stepPillsContainer" class="grid grid-cols-8 gap-1.5">
-                    <div id="step-1" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
-                    <div id="step-2" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
-                    <div id="step-3" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
-                    <div id="step-4" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
-                    <div id="step-5" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
-                    <div id="step-6" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
-                    <div id="step-7" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
-                    <div id="step-8" class="step-pill h-1.5 rounded-full bg-red-950/90 border border-red-800/40"></div>
+                <!-- 4 Segmented Visual Step Indicators -->
+                <div id="stepPillsContainer" class="grid grid-cols-4 gap-2">
+                    <div id="step-1" class="step-pill h-2 rounded-full bg-purple-950/90 border border-purple-700/40"></div>
+                    <div id="step-2" class="step-pill h-2 rounded-full bg-purple-950/90 border border-purple-700/40"></div>
+                    <div id="step-3" class="step-pill h-2 rounded-full bg-purple-950/90 border border-purple-700/40"></div>
+                    <div id="step-4" class="step-pill h-2 rounded-full bg-purple-950/90 border border-purple-700/40"></div>
                 </div>
             </div>
 
             <!-- Action Controls -->
             <div class="w-full space-y-3">
-                
-                <!-- Button 1: Watch Ad (1 to 8) -->
-                <button id="unlockBtn" onclick="handleWatchAd()" class="w-full btn-crimson shimmer py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-xl cursor-pointer">
-                    <i id="unlockIcon" class="fa-solid fa-play text-xs text-red-100"></i>
-                    <span id="unlockBtnText">Watch Ad (0/8)</span>
+                <!-- Button 1: Watch Ad (1 to 4) -->
+                <button id="unlockBtn" onclick="handleWatchAd()" class="w-full btn-purple shimmer py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white flex items-center justify-center space-x-2.5 shadow-xl cursor-pointer">
+                    <i id="unlockIcon" class="fa-solid fa-play text-xs text-purple-100"></i>
+                    <span id="unlockBtnText">Watch Ad (0/4)</span>
                 </button>
 
                 <!-- Button 2: Verify Task -->
@@ -294,97 +316,102 @@
                     <i id="verifyIcon" class="fa-solid fa-shield-halved text-sm"></i>
                     <span id="verifyBtnText">Verify Task (Locked)</span>
                 </button>
-
             </div>
 
-            <!-- Quick Reset Option (Useful for re-testing) -->
-            <button id="resetProgressBtn" onclick="resetProgress()" class="hidden mt-3 text-[11px] text-red-300/60 hover:text-red-300 underline transition-colors">
+            <!-- Quick Reset Option -->
+            <button id="resetProgressBtn" onclick="resetProgress()" class="hidden mt-3 text-[11px] text-purple-300/65 hover:text-purple-200 underline transition-colors">
                 Reset Progress
             </button>
-
         </div>
 
         <!-- Security Footer -->
-        <div class="flex items-center justify-center gap-2 text-[11px] text-red-200/45 mt-4 font-medium">
-            <i class="fa-solid fa-shield-check text-red-500/70"></i>
-            <span>KAVYA PRIVATE Verified Server</span>
+        <div class="flex items-center justify-center gap-2 text-[11px] text-purple-200/50 mt-4 font-medium">
+            <i class="fa-solid fa-shield-check text-purple-400/80"></i>
+            <span>AI ANANDHU Verified Vault • 4-Guard AdBlock Active</span>
         </div>
-
     </div>
 
     <!-- Interactive Sponsor Ad Simulation Modal (For Browser Preview / Fallback) -->
     <div id="adSimModal" class="fixed inset-0 backdrop-blur-md bg-black/85 hidden items-center justify-center p-4 z-50 transition-opacity duration-300">
-        <div class="bg-[#18060a] border border-red-500/50 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl relative overflow-hidden">
-            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-600 via-rose-400 to-red-600"></div>
-            
-            <div class="flex items-center justify-between text-[11px] text-red-300/80 mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-red-950 border border-red-500/30 font-bold uppercase tracking-wider">
-                    Sponsor Ad <span id="simAdNumber">1</span>/8
+        <div class="bg-[#16082b] border border-purple-400/50 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-purple-600 via-fuchsia-300 to-purple-600"></div>
+
+            <div class="flex items-center justify-between text-[11px] text-purple-200/80 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-950 border border-purple-400/35 font-bold uppercase tracking-wider">
+                    Sponsor Ad <span id="simAdNumber">1</span>/4
                 </span>
-                <span id="simAdCountdownText" class="font-gaming font-bold text-sm text-red-400">3s</span>
+                <span id="simAdCountdownText" class="font-gaming font-bold text-sm text-purple-300">3s</span>
             </div>
 
-            <div class="w-full aspect-video rounded-2xl bg-gradient-to-br from-red-950 via-[#1f070c] to-black border border-red-500/30 flex flex-col items-center justify-center p-4 mb-5 relative overflow-hidden">
-                <div class="w-12 h-12 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 text-xl mb-2 animate-bounce">
-                    <i class="fa-solid fa-gamepad"></i>
+            <div class="w-full aspect-video rounded-2xl bg-gradient-to-br from-purple-950 via-[#1d0b38] to-black border border-purple-400/30 flex flex-col items-center justify-center p-4 mb-5 relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/45 flex items-center justify-center text-purple-300 text-xl mb-2 animate-bounce">
+                    <i class="fa-solid fa-sparkles"></i>
                 </div>
-                <p class="font-gaming font-bold text-base text-white tracking-wide uppercase"> VIP BOOST</p>
-                <p class="text-[11px] text-red-200/60 mt-0.5">Loading sponsor reward verification...</p>
+                <p class="font-gaming font-bold text-base text-white tracking-wide uppercase">AI PROMPT BOOST</p>
+                <p class="text-[11px] text-purple-200/65 mt-0.5">Verifying sponsor completion...</p>
             </div>
 
-            <button id="simAdClaimBtn" disabled onclick="completeSimulatedAd()" class="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-red-950/70 text-red-300/50 border border-red-800/50 cursor-not-allowed transition-all">
+            <button id="simAdClaimBtn" disabled onclick="completeSimulatedAd()" class="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-purple-950/70 text-purple-300/50 border border-purple-800/50 cursor-not-allowed transition-all">
                 Please wait 3s...
             </button>
         </div>
     </div>
 
     <!-- Custom Toast Notification Popup -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-[#1f070b] border border-red-500/50 text-red-50 text-xs sm:text-sm rounded-2xl py-3.5 px-4 shadow-2xl flex items-center space-x-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50">
-        <i id="toastIcon" class="fa-solid fa-circle-info text-red-400 text-base flex-shrink-0"></i>
-        <span id="toastMessage" class="flex-grow font-semibold">Watch all 8 ads first.</span>
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-[#1a0a33] border border-purple-400/55 text-purple-50 text-xs sm:text-sm rounded-2xl py-3.5 px-4 shadow-2xl flex items-center space-x-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-purple-300 text-base flex-shrink-0"></i>
+        <span id="toastMessage" class="flex-grow font-semibold">Watch all 4 ads first.</span>
     </div>
 
-    <!-- Final Verification & Download Modal -->
+    <!-- Final Verification & Prompt Vault Modal -->
     <div id="downloadModal" class="fixed inset-0 backdrop-blur-md bg-black/85 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
-        <div class="bg-[#1a0509] border border-red-500/60 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl transform scale-90 transition-transform duration-300 relative overflow-hidden" id="modalContent">
-            
-            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent"></div>
+        <div class="bg-[#16082c] border border-purple-400/60 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl transform scale-90 transition-transform duration-300 relative overflow-hidden" id="modalContent">
 
-            <div class="w-16 h-16 bg-red-600/20 border border-red-500/40 rounded-2xl flex items-center justify-center mx-auto mb-4 text-red-400 text-2xl shadow-lg">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent"></div>
+
+            <div class="w-16 h-16 bg-purple-500/20 border border-purple-400/45 rounded-2xl flex items-center justify-center mx-auto mb-4 text-purple-300 text-2xl shadow-lg">
                 <i class="fa-solid fa-circle-check"></i>
             </div>
 
-            <h3 class="font-gaming text-2xl font-extrabold text-white mb-1 tracking-wide uppercase">Verification Passed!</h3>
-            <p class="text-xs text-red-200/75 mb-6 leading-relaxed">
-                All 8 sponsor tasks verified! Your <span class="text-white font-bold">KAVYA LEAKS </span> premium package is ready to download.
+            <h3 class="font-gaming text-2xl font-extrabold text-white mb-1 tracking-wide uppercase">Vault Unlocked!</h3>
+            <p class="text-xs text-purple-200/75 mb-4 leading-relaxed">
+                All 4 sponsor ads verified! Copy your <span class="text-white font-bold">AI ANANDHU</span> prompt or open the full vault.
             </p>
 
-            <a id="downloadLink" href="https://t.me/+kl1zyvK85n42Yjk9" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="w-full btn-crimson-ready py-3.5 px-4 rounded-2xl font-bold text-sm text-white flex items-center justify-center space-x-2 shadow-xl transition-all">
-                <i class="fa-solid fa-download"></i>
-                <span>Download FREE LEAKS File</span>
+            <!-- Quick Copy-Paste Sample Prompt -->
+            <div class="bg-black/60 border border-purple-400/30 rounded-2xl p-3 mb-4 text-left">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-purple-300">Featured Prompt</span>
+                    <button onclick="copyPromptText()" class="text-[11px] font-bold text-purple-200 hover:text-white flex items-center gap-1">
+                        <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                </div>
+                <p id="vaultPromptText" class="text-[11px] text-purple-100/90 leading-relaxed select-all">
+                    Ultra-editorial studio portrait of a creator in rim-lit purple neon, 85mm f/1.4 lens, crisp skin texture, clean negative space, 8k commercial look.
+                </p>
+            </div>
+
+            <a id="downloadLink" href="https://t.me/+WeoWsbHR54tmOTI1" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="w-full btn-purple-ready py-3.5 px-4 rounded-2xl font-bold text-sm text-white flex items-center justify-center space-x-2 shadow-xl transition-all">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Open Full AI Prompt Vault</span>
             </a>
 
-            <button onclick="closeModal()" class="mt-4 text-xs font-semibold text-red-300/60 hover:text-white transition-colors py-1">
+            <button onclick="closeModal()" class="mt-4 text-xs font-semibold text-purple-300/65 hover:text-white transition-colors py-1">
                 Close Window
             </button>
         </div>
     </div>
 
-    <!-- Main Application Controller -->
     <script>
-        // 8 Adsgram Block IDs
+        // 4 Adsgram Block IDs
         const ADSGRAM_BLOCK_IDS = [
             "int-64569", // Ad 1
-            "int-64570",     // Ad 2
+            "int-64570", // Ad 2
             "int-64571", // Ad 3
-            "64572",     // Ad 4
-            "int-64573", // Ad 5
-            "int-64574",     // Ad 6
-            "64575",     // Ad 7
-            "64576"      // Ad 8
+            "64572"      // Ad 4
         ];
 
-        const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 8 Ads
+        const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 4 Ads
         const FILE_DOWNLOAD_URL = "https://t.me/+WeoWsbHR54tmOTI1";
 
         let currentAdStep = 0;
@@ -392,35 +419,98 @@
         let coolDownTimer = 0;
         let coolDownInterval = null;
         let simTimerInterval = null;
+        let adBlockActive = false;
 
-        // Initialize App
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             initTelegramSDK();
             initBackgroundParticles();
+            await runAdBlockGuard(false);
             updateUI();
         });
 
-        // 1. Telegram WebApp SDK Configuration (Red Theme Sync)
         function initTelegramSDK() {
             try {
                 if (window.Telegram && window.Telegram.WebApp) {
                     const tg = window.Telegram.WebApp;
                     tg.ready();
                     tg.expand();
-                    if (tg.setHeaderColor) tg.setHeaderColor('#0d0406');
-                    if (tg.setBackgroundColor) tg.setBackgroundColor('#0d0406');
+                    if (tg.setHeaderColor) tg.setHeaderColor('#090412');
+                    if (tg.setBackgroundColor) tg.setBackgroundColor('#090412');
                 }
             } catch (e) {
-                console.warn("Telegram WebApp SDK not available in standalone browser.");
+                console.warn("Telegram WebApp SDK not available.");
             }
         }
 
-        // 2. Watch Ad Handler (Supports Adsgram SDK + Preview Fallback)
-        function handleWatchAd() {
+        // 4-Layer AdBlock Detection Guard
+        async function runAdBlockGuard(showFeedback = false) {
+            const reasons = [];
+
+            // Guard 1: SDK Script element present
+            const sdkEl = document.getElementById('adsgram-sdk');
+            if (!sdkEl || sdkEl.dataset.blocked === 'true') {
+                reasons.push("Guard 1: Adsgram SDK script blocked");
+            }
+
+            // Guard 2: Bait element hidden/collapsed by cosmetic blocker
+            const bait = document.getElementById('adblock-bait');
+            if (bait) {
+                const style = window.getComputedStyle(bait);
+                if (bait.offsetParent === null || style.display === 'none' || style.visibility === 'hidden') {
+                    reasons.push("Guard 2: Cosmetic ad-blocker hiding ad elements");
+                }
+            }
+
+            // Guard 3: Global Adsgram object check in Telegram WebApp
+            if (!isPreviewEnvironment() && !window.Adsgram) {
+                reasons.push("Guard 3: Adsgram runtime unavailable");
+            }
+
+            // Guard 4: Network reachability probe to Adsgram endpoint
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 2500);
+                await fetch("https://sad.adsgram.ai/js/sad.min.js", {
+                    mode: "no-cors",
+                    cache: "no-store",
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+            } catch (_) {
+                reasons.push("Guard 4: Ad network request blocked/timed out");
+            }
+
+            adBlockActive = reasons.length > 0;
+            const banner = document.getElementById('adblockBanner');
+            const reasonEl = document.getElementById('adblockReason');
+
+            if (adBlockActive) {
+                banner.classList.remove('hidden');
+                reasonEl.innerText = reasons.join(" • ");
+                if (showFeedback) showToast("AdBlock still active. Disable it to continue.", "error");
+            } else {
+                banner.classList.add('hidden');
+                if (showFeedback) showToast("All 4 AdBlock checks passed!", "success");
+            }
+
+            return !adBlockActive;
+        }
+
+        document.getElementById('adsgram-sdk')?.addEventListener('error', () => {
+            document.getElementById('adsgram-sdk').dataset.blocked = 'true';
+        });
+
+        async function handleWatchAd() {
             if (isAdLoading || coolDownTimer > 0) return;
 
+            const passedAdBlock = await runAdBlockGuard(false);
+            if (!passedAdBlock) {
+                showToast("Disable AdBlock first to watch sponsor ads.", "error");
+                return;
+            }
+
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                showToast("All 8 ads completed! Click 'Verify Task' now.", "success");
+                showToast("All 4 ads completed! Tap 'Verify Task' now.", "success");
                 return;
             }
 
@@ -429,17 +519,15 @@
 
             const unlockBtnText = document.getElementById('unlockBtnText');
             const unlockIcon = document.getElementById('unlockIcon');
-            unlockBtnText.innerText = `Loading Ad ${currentAdStep + 1}/8...`;
-            unlockIcon.className = "fa-solid fa-spinner fa-spin text-xs text-red-100";
+            unlockBtnText.innerText = `Loading Ad ${currentAdStep + 1}/4...`;
+            unlockIcon.className = "fa-solid fa-spinner fa-spin text-xs text-purple-100";
 
-            // Attempt live Adsgram SDK inside Telegram environment
             if (window.Adsgram && !isPreviewEnvironment()) {
                 try {
                     const AdController = window.Adsgram.init({ blockId: currentBlockId });
                     AdController.show().then(() => {
                         onAdSuccess();
-                    }).catch((err) => {
-                        console.warn("Adsgram interrupted or fallback:", err);
+                    }).catch(() => {
                         showToast("Ad skipped or unavailable. Try again.", "error");
                         resetAdBtnState();
                     });
@@ -449,17 +537,14 @@
                 }
             }
 
-            // Interactive Preview / Browser Simulation Modal
             openSimulatedAdModal(currentAdStep + 1);
         }
 
-        // Detect if running in local/web preview outside Telegram Mini App
         function isPreviewEnvironment() {
             const hasTgInitData = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData;
             return !hasTgInitData;
         }
 
-        // 3. Simulated Ad Modal for Smooth Live Preview Testing
         function openSimulatedAdModal(adNum) {
             const modal = document.getElementById('adSimModal');
             const adNumSpan = document.getElementById('simAdNumber');
@@ -473,7 +558,7 @@
             let secondsLeft = 3;
             countdownText.innerText = `${secondsLeft}s`;
             claimBtn.disabled = true;
-            claimBtn.className = "w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-red-950/70 text-red-300/50 border border-red-800/50 cursor-not-allowed transition-all";
+            claimBtn.className = "w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-purple-950/70 text-purple-300/50 border border-purple-800/50 cursor-not-allowed transition-all";
             claimBtn.innerText = `Please wait ${secondsLeft}s...`;
 
             clearInterval(simTimerInterval);
@@ -486,8 +571,8 @@
                     clearInterval(simTimerInterval);
                     countdownText.innerText = "READY";
                     claimBtn.disabled = false;
-                    claimBtn.className = "w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm btn-crimson-ready cursor-pointer transition-all";
-                    claimBtn.innerHTML = `<i class="fa-solid fa-check mr-1.5"></i> Claim Ad ${adNum}/8 Reward`;
+                    claimBtn.className = "w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm btn-purple-ready cursor-pointer transition-all";
+                    claimBtn.innerHTML = `<i class="fa-solid fa-check mr-1.5"></i> Claim Ad ${adNum}/4 Reward`;
                 }
             }, 1000);
         }
@@ -499,37 +584,32 @@
             onAdSuccess();
         }
 
-        // 4. Handle Successful Ad View
         function onAdSuccess() {
             currentAdStep++;
             isAdLoading = false;
             updateUI();
 
-            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+            if (window.Telegram?.WebApp?.HapticFeedback) {
                 window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
             }
 
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
                 triggerConfetti();
-                showToast("8/8 Ads Completed! Click 'Verify Task' to unlock.", "success");
+                showToast("4/4 Ads Completed! Tap 'Verify Task' to unlock.", "success");
             } else {
                 showToast(`Ad ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
                 startCoolDown();
             }
         }
 
-        // Short 3-second cooldown between ads to prevent accidental double-clicks
         function startCoolDown() {
             coolDownTimer = 3;
             updateUI();
-
             if (coolDownInterval) clearInterval(coolDownInterval);
             coolDownInterval = setInterval(() => {
                 coolDownTimer--;
                 updateUI();
-                if (coolDownTimer <= 0) {
-                    clearInterval(coolDownInterval);
-                }
+                if (coolDownTimer <= 0) clearInterval(coolDownInterval);
             }, 1000);
         }
 
@@ -538,10 +618,15 @@
             updateUI();
         }
 
-        // 5. Verify Task Button Logic
-        function handleVerifyTask() {
+        async function handleVerifyTask() {
+            const passedAdBlock = await runAdBlockGuard(false);
+            if (!passedAdBlock) {
+                showToast("AdBlock detected! Disable it to verify.", "error");
+                return;
+            }
+
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+                if (window.Telegram?.WebApp?.HapticFeedback) {
                     window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
                 }
                 openModal();
@@ -551,7 +636,6 @@
             }
         }
 
-        // 6. Refresh All Visual UI States
         function updateUI() {
             const unlockBtnText = document.getElementById('unlockBtnText');
             const unlockIcon = document.getElementById('unlockIcon');
@@ -572,61 +656,49 @@
             adCounterLabel.innerText = `Ads Watched: ${currentAdStep} / ${TOTAL_ADS_REQUIRED}`;
             adPercentLabel.innerText = `${percentage}%`;
 
-            // Update 8 Segmented Step Pills
             for (let i = 1; i <= TOTAL_ADS_REQUIRED; i++) {
                 const pill = document.getElementById(`step-${i}`);
                 if (pill) {
-                    if (i <= currentAdStep) {
-                        pill.classList.add('step-pill-active');
-                    } else {
-                        pill.classList.remove('step-pill-active');
-                    }
+                    pill.classList.toggle('step-pill-active', i <= currentAdStep);
                 }
             }
 
-            if (currentAdStep > 0) {
-                resetBtn.classList.remove('hidden');
-            } else {
-                resetBtn.classList.add('hidden');
-            }
+            resetBtn.classList.toggle('hidden', currentAdStep === 0);
 
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                // All 8 Ads Completed State
                 unlockBtnText.innerText = `All Ads Completed (${TOTAL_ADS_REQUIRED}/${TOTAL_ADS_REQUIRED})`;
-                unlockIcon.className = "fa-solid fa-circle-check text-xs text-red-200";
+                unlockIcon.className = "fa-solid fa-circle-check text-xs text-purple-200";
                 unlockBtn.classList.remove('shimmer');
                 unlockBtn.classList.add('opacity-65');
 
-                // Unlock Verify Task Button
                 verifyBtn.classList.remove('btn-verify-locked');
-                verifyBtn.classList.add('btn-crimson-ready');
+                verifyBtn.classList.add('btn-purple-ready');
                 verifyIcon.className = "fa-solid fa-unlock-keyhole text-sm text-white";
-                verifyBtnText.innerText = "Verify Task & Download";
+                verifyBtnText.innerText = "Verify Task & Open Vault";
 
-                // Update Banner Badge
-                bannerLockIcon.className = "fa-solid fa-lock-open text-emerald-400 text-[10px]";
+                bannerLockIcon.className = "fa-solid fa-lock-open text-emerald-300 text-[10px]";
                 bannerLockText.innerText = "READY";
-                bannerLockText.className = "text-[10px] font-bold text-emerald-300 uppercase tracking-wide";
-                bannerStatusBadge.className = "absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-md border border-emerald-500/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5";
+                bannerLockText.className = "text-[10px] font-bold text-emerald-200 uppercase tracking-wide";
+                bannerStatusBadge.className = "absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-md border border-emerald-400/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5";
             } else if (coolDownTimer > 0) {
                 unlockBtnText.innerText = `Next Ad in ${coolDownTimer}s...`;
-                unlockIcon.className = "fa-solid fa-hourglass-half text-xs text-red-200";
+                unlockIcon.className = "fa-solid fa-hourglass-half text-xs text-purple-200";
                 unlockBtn.classList.add('opacity-75');
             } else {
                 unlockBtnText.innerText = `Watch Ad (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
-                unlockIcon.className = "fa-solid fa-play text-xs text-red-100";
+                unlockIcon.className = "fa-solid fa-play text-xs text-purple-100";
                 unlockBtn.classList.remove('opacity-75');
                 unlockBtn.classList.add('shimmer');
 
                 verifyBtn.classList.add('btn-verify-locked');
-                verifyBtn.classList.remove('btn-crimson-ready');
+                verifyBtn.classList.remove('btn-purple-ready');
                 verifyIcon.className = "fa-solid fa-shield-halved text-sm";
                 verifyBtnText.innerText = `Verify Task (${currentAdStep}/${TOTAL_ADS_REQUIRED})`;
 
-                bannerLockIcon.className = "fa-solid fa-lock text-red-400 text-[10px]";
+                bannerLockIcon.className = "fa-solid fa-lock text-purple-300 text-[10px]";
                 bannerLockText.innerText = "LOCKED";
-                bannerLockText.className = "text-[10px] font-bold text-red-200 uppercase tracking-wide";
-                bannerStatusBadge.className = "absolute bottom-2.5 right-2.5 bg-red-950/85 backdrop-blur-md border border-red-500/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5";
+                bannerLockText.className = "text-[10px] font-bold text-purple-100 uppercase tracking-wide";
+                bannerStatusBadge.className = "absolute bottom-2.5 right-2.5 bg-purple-950/85 backdrop-blur-md border border-purple-400/50 px-2.5 py-1 rounded-lg flex items-center gap-1.5";
             }
         }
 
@@ -635,10 +707,9 @@
             coolDownTimer = 0;
             clearInterval(coolDownInterval);
             updateUI();
-            showToast("Progress reset to 0/8.", "info");
+            showToast("Progress reset to 0/4.", "info");
         }
 
-        // 7. Toast Notification System
         let toastTimeout;
         function showToast(message, type = "info") {
             const toast = document.getElementById('toast');
@@ -646,13 +717,12 @@
             const toastIcon = document.getElementById('toastIcon');
 
             toastMessage.innerText = message;
-
             if (type === "error") {
-                toastIcon.className = "fa-solid fa-triangle-exclamation text-rose-400 text-base flex-shrink-0";
+                toastIcon.className = "fa-solid fa-triangle-exclamation text-fuchsia-300 text-base flex-shrink-0";
             } else if (type === "success") {
-                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-base flex-shrink-0";
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-300 text-base flex-shrink-0";
             } else {
-                toastIcon.className = "fa-solid fa-circle-info text-red-400 text-base flex-shrink-0";
+                toastIcon.className = "fa-solid fa-circle-info text-purple-300 text-base flex-shrink-0";
             }
 
             toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
@@ -665,7 +735,6 @@
             }, 3000);
         }
 
-        // 8. Verification Passed Modal
         function openModal() {
             const modal = document.getElementById('downloadModal');
             const modalContent = document.getElementById('modalContent');
@@ -689,24 +758,26 @@
             modalContent.classList.add('scale-90');
             modal.classList.add('opacity-0');
 
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300);
+            setTimeout(() => modal.classList.add('hidden'), 300);
         }
 
-        // 9. Crimson Confetti Celebration
+        function copyPromptText() {
+            const text = document.getElementById('vaultPromptText').innerText;
+            navigator.clipboard?.writeText(text);
+            showToast("Prompt copied to clipboard!", "success");
+        }
+
         function triggerConfetti() {
             if (typeof confetti === 'function') {
                 confetti({
                     particleCount: 95,
                     spread: 75,
                     origin: { y: 0.6 },
-                    colors: ['#ef4444', '#dc2626', '#f87171', '#fca5a5', '#ffffff']
+                    colors: ['#a855f7', '#9333ea', '#d8b4fe', '#e879f9', '#ffffff']
                 });
             }
         }
 
-        // 10. Floating Crimson Particles Background
         function initBackgroundParticles() {
             const canvas = document.getElementById('bgCanvas');
             const ctx = canvas.getContext('2d');
@@ -722,7 +793,7 @@
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
                 radius: Math.random() * 1.8 + 0.6,
-                color: Math.random() > 0.4 ? 'rgba(239, 68, 68, ' : 'rgba(220, 38, 38, ',
+                color: Math.random() > 0.4 ? 'rgba(192, 132, 252, ' : 'rgba(147, 51, 234, ',
                 alpha: Math.random() * 0.55 + 0.2,
                 vy: -Math.random() * 0.45 - 0.15,
                 vx: (Math.random() - 0.5) * 0.2
