@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FREE REG PORTAL</title>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;&gt;
+    &lt;title&gt;FREE REG PORTAL&lt;/title&gt;
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -253,8 +253,8 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
     </style>
-</head>
-<body class="flex flex-col items-center min-h-screen relative">
+&lt;/head&gt;
+&lt;body class=&quot;flex flex-col items-center min-h-screen relative&quot;&gt;
 
     <!-- Purple Matrix Rain Canvas -->
     <canvas id="matrixCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
@@ -434,11 +434,8 @@
 
         const TOTAL_ADS_REQUIRED = ADSGRAM_BLOCK_IDS.length; // 8
         const COOLDOWN_SECONDS = 5;
-        const STORAGE_KEY = "free_sensi_hub_step_v8";
 
-        /* =====================================================================
-           APPLICATION STATE
-           ===================================================================== */
+        // In-memory state (matches reference code — no localStorage persistence)
         let currentAdStep = 0;
         let isAdLoading = false;
         let coolDownTimer = 0;
@@ -446,39 +443,14 @@
         let toastTimeout = null;
         let matrixRafId = null;
 
-        /* =====================================================================
-           SAFE STORAGE & ENVIRONMENT HELPERS
-           ===================================================================== */
-        function loadSavedStep() {
-            try {
-                const raw = window.localStorage.getItem(STORAGE_KEY);
-                const parsed = parseInt(raw, 10);
-                if (Number.isInteger(parsed) && parsed >= 0 && parsed <= TOTAL_ADS_REQUIRED) {
-                    return parsed;
-                }
-            } catch (_) {
-                // Storage unavailable
-            }
-            return 0;
-        }
-
-        function persistStep(step) {
-            try {
-                window.localStorage.setItem(STORAGE_KEY, String(step));
-            } catch (_) {
-                // Ignore storage write errors
-            }
-        }
-
-        function isLocalOrPreview() {
-            return (
-                window.location.protocol === "file:" ||
-                window.location.hostname === "localhost" ||
-                window.location.hostname === "127.0.0.1" ||
-                !window.Adsgram ||
-                !(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData)
-            );
-        }
+        window.addEventListener("DOMContentLoaded", () => {
+            initTelegramSDK();
+            initMatrixRain();
+            buildStepPills();
+            renderSlots();
+            bindEvents();
+            updateUI();
+        });
 
         function initTelegramSDK() {
             try {
@@ -639,13 +611,13 @@
         }
 
         /* =====================================================================
-           8-AD FLOW & VERIFICATION
+           8-AD FLOW & VERIFICATION (Reference Style)
            ===================================================================== */
         function handleWatchAd() {
             if (isAdLoading || coolDownTimer > 0) return;
 
             if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Tap 'Verify Task' to open slots.`, "success");
+                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Verify Task' to open slots.`, "success");
                 return;
             }
 
@@ -653,39 +625,40 @@
             isAdLoading = true;
             updateUI();
 
-            if (window.Adsgram && typeof window.Adsgram.init === "function" && !isLocalOrPreview()) {
+            if (window.Adsgram && typeof window.Adsgram.init === "function") {
                 try {
-                    const adController = window.Adsgram.init({ blockId: currentBlockId });
-                    adController
-                        .show()
+                    const AdController = window.Adsgram.init({ blockId: currentBlockId });
+                    AdController.show()
                         .then(() => {
                             onAdSuccess();
                         })
                         .catch((error) => {
                             console.warn("Adsgram execution failed/dismissed:", error);
-                            showToast("Ad display interrupted. Please try again.", "error");
-                            isAdLoading = false;
-                            updateUI();
+                            if (isLocalOrPreview()) {
+                                onAdSuccess("[Demo]");
+                            } else {
+                                showToast("Ad display interrupted. Please try again.", "error");
+                                resetAdBtnState();
+                            }
                         });
-                    return;
                 } catch (err) {
                     console.error("Adsgram init error:", err);
-                    showToast("Failed to initialize ad network.", "error");
-                    isAdLoading = false;
-                    updateUI();
-                    return;
+                    if (isLocalOrPreview()) {
+                        onAdSuccess("[Demo]");
+                    } else {
+                        showToast("Failed to initialize ad network.", "error");
+                        resetAdBtnState();
+                    }
                 }
+            } else {
+                setTimeout(() => {
+                    onAdSuccess("[Demo]");
+                }, 800);
             }
-
-            // Smooth demo completion when previewing outside Telegram
-            setTimeout(() => {
-                onAdSuccess("[Demo]");
-            }, 600);
         }
 
         function onAdSuccess(tag = "") {
-            currentAdStep = Math.min(currentAdStep + 1, TOTAL_ADS_REQUIRED);
-            persistStep(currentAdStep);
+            currentAdStep++;
             isAdLoading = false;
             triggerHaptic("impact");
             updateUI();
@@ -698,12 +671,7 @@
                 coolDownTimer = 0;
                 updateUI();
                 triggerConfetti();
-                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Opening unlocked slots...`, "success");
-                setTimeout(() => {
-                    if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                        showSlotsView();
-                    }
-                }, 700);
+                showToast(`All ${TOTAL_ADS_REQUIRED} ads completed! Click 'Verify Task' to unlock slots.`, "success");
             } else {
                 showToast(`${tag ? tag + " " : ""}Ad ${currentAdStep} of ${TOTAL_ADS_REQUIRED} completed!`, "success");
                 startCoolDown();
@@ -711,19 +679,23 @@
         }
 
         function startCoolDown() {
-            if (coolDownInterval) clearInterval(coolDownInterval);
             coolDownTimer = COOLDOWN_SECONDS;
             updateUI();
 
+            if (coolDownInterval) clearInterval(coolDownInterval);
             coolDownInterval = setInterval(() => {
-                coolDownTimer -= 1;
+                coolDownTimer--;
+                updateUI();
                 if (coolDownTimer <= 0) {
-                    coolDownTimer = 0;
                     clearInterval(coolDownInterval);
                     coolDownInterval = null;
                 }
-                updateUI();
             }, 1000);
+        }
+
+        function resetAdBtnState() {
+            isAdLoading = false;
+            updateUI();
         }
 
         function handleVerifyTask() {
@@ -732,7 +704,7 @@
                 showSlotsView();
             } else {
                 const remaining = TOTAL_ADS_REQUIRED - currentAdStep;
-                showToast(`Watch ${remaining} more ad${remaining === 1 ? "" : "s"} to verify!`, "error");
+                showToast(`Watch ${remaining} more ad${remaining > 1 ? "s" : ""} to verify!`, "error");
             }
         }
 
@@ -756,10 +728,8 @@
                 slotsView.classList.remove("flex");
             }
             if (gateView) gateView.classList.remove("hidden");
-            updateUI();
-        }
 
-        function resetProgress() {
+            // Automatically reset when returning to Gate so ads must be watched again
             if (coolDownInterval) {
                 clearInterval(coolDownInterval);
                 coolDownInterval = null;
@@ -767,9 +737,21 @@
             coolDownTimer = 0;
             isAdLoading = false;
             currentAdStep = 0;
-            persistStep(0);
+            updateUI();
+        }
+
+        function resetProgress() {
             showGateView();
-            showToast("Progress reset to 0/8.", "info");
+            showToast(`Progress reset to 0/${TOTAL_ADS_REQUIRED}.`, "info");
+        }
+
+        function isLocalOrPreview() {
+            return (
+                window.location.protocol === "file:" ||
+                window.location.hostname === "localhost" ||
+                window.location.hostname === "127.0.0.1" ||
+                !window.Adsgram
+            );
         }
 
         function updateUI() {
@@ -1001,7 +983,7 @@
         }
 
         /* =====================================================================
-           EVENT BINDINGS & BOOTSTRAP
+           EVENT BINDINGS
            ===================================================================== */
         function bindEvents() {
             document.getElementById("unlockBtn")?.addEventListener("click", handleWatchAd);
@@ -1020,21 +1002,6 @@
                 });
             }
         }
-
-        window.addEventListener("DOMContentLoaded", () => {
-            initTelegramSDK();
-            initMatrixRain();
-            buildStepPills();
-            renderSlots();
-            bindEvents();
-
-            currentAdStep = loadSavedStep();
-            if (currentAdStep >= TOTAL_ADS_REQUIRED) {
-                showSlotsView();
-            } else {
-                updateUI();
-            }
-        });
     </script>
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
